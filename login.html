@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - CineBook</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            color: #e94560;
+        }
+
+        .logo span {
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #e94560;
+        }
+
+        /* Main Container */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin-top: 80px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background-color: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        /* Left Side - Welcome Section */
+        .welcome-section {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .welcome-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .welcome-section h2 span {
+            color: #e94560;
+        }
+
+        .welcome-section p {
+            font-size: 1.1rem;
+            color: #aaa;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .features-list {
+            list-style: none;
+        }
+
+        .features-list li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .features-list li i {
+            color: #e94560;
+            font-size: 1.2rem;
+        }
+
+        /* Right Side - Forms */
+        .forms-section {
+            padding: 3rem;
+            background-color: white;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .tab {
+            padding: 0.5rem 0;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #888;
+            cursor: pointer;
+            border: none;
+            background: none;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .tab.active {
+            color: #e94560;
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: #e94560;
+        }
+
+        /* Forms */
+        .form {
+            display: none;
+        }
+
+        .form.active {
+            display: block;
+        }
+
+        .form h3 {
+            font-size: 1.5rem;
+            color: #1a1a2e;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #e94560;
+            box-shadow: 0 0 0 3px rgba(233, 69, 96, 0.1);
+        }
+
+        .form-group input.error {
+            border-color: #ff4444;
+        }
+
+        .error-message {
+            color: #ff4444;
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .password-input {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #888;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #666;
+            cursor: pointer;
+        }
+
+        .forgot-password {
+            color: #e94560;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background-color: #e94560;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-bottom: 1rem;
+        }
+
+        .submit-btn:hover {
+            background-color: #c73b54;
+        }
+
+        .social-login {
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .social-login p {
+            color: #666;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .social-login p::before,
+        .social-login p::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 30%;
+            height: 1px;
+            background-color: #ddd;
+        }
+
+        .social-login p::before {
+            left: 0;
+        }
+
+        .social-login p::after {
+            right: 0;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            background-color: #e94560;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Password Strength */
+        .password-strength {
+            margin-top: 0.5rem;
+        }
+
+        .strength-bar {
+            height: 5px;
+            background-color: #ddd;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .strength-fill {
+            height: 100%;
+            width: 0;
+            transition: all 0.3s;
+        }
+
+        .strength-text {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 0.3rem;
+        }
+
+        /* Terms */
+        .terms {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .terms a {
+            color: #e94560;
+            text-decoration: none;
+        }
+
+        .terms a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                margin-top: 100px;
+            }
+
+            .welcome-section {
+                display: none;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 0.5rem;
+                padding: 0.5rem 5%;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>CineBook</h1>
+            <span>Book Your Movie Experience</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="movie-types.html">Movies</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Left Welcome Section -->
+        <div class="welcome-section">
+            <h2>Welcome to <span>CineBook</span></h2>
+            <p>Join thousands of movie lovers who book their tickets with us. Get access to exclusive offers and rewards!</p>
+            <ul class="features-list">
+                <li>
+                    <i>✓</i>
+                    <span>Easy & Fast Ticket Booking</span>
+                </li>
+                <li>
+                    <i>✓</i>
+                    <span>Exclusive Member Discounts</span>
+                </li>
+                <li>
+                    <i>✓</i>
+                    <span>Reward Points on Every Booking</span>
+                </li>
+                <li>
+                    <i>✓</i>
+                    <span>Early Access to New Releases</span>
+                </li>
+                <li>
+                    <i>✓</i>
+                    <span>24/7 Customer Support</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Right Forms Section -->
+        <div class="forms-section">
+            <div class="tabs">
+                <button class="tab active" id="loginTab">Login</button>
+                <button class="tab" id="signupTab">Sign Up</button>
+            </div>
+
+            <!-- Login Form -->
+            <div class="form active" id="loginForm">
+                <h3>Welcome Back!</h3>
+                <form id="login">
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                        <div class="error-message" id="loginEmailError">Please enter a valid email</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <div class="password-input">
+                            <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                            <span class="toggle-password" onclick="togglePassword('loginPassword')">👁️</span>
+                        </div>
+                        <div class="error-message" id="loginPasswordError">Password is required</div>
+                    </div>
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox"> Remember me
+                        </label>
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="submit-btn">Login</button>
+                </form>
+                <div class="social-login">
+                    <p>Or login with</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">G</a>
+                        <a href="#" class="social-icon">f</a>
+                        <a href="#" class="social-icon">in</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Signup Form -->
+            <div class="form" id="signupForm">
+                <h3>Create Your Account</h3>
+                <form id="signup">
+                    <div class="form-group">
+                        <label for="signupName">Full Name</label>
+                        <input type="text" id="signupName" placeholder="Enter your full name" required>
+                        <div class="error-message" id="nameError">Name is required</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupEmail">Email Address</label>
+                        <input type="email" id="signupEmail" placeholder="Enter your email" required>
+                        <div class="error-message" id="signupEmailError">Please enter a valid email</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <div class="password-input">
+                            <input type="password" id="signupPassword" placeholder="Create a password" required>
+                            <span class="toggle-password" onclick="togglePassword('signupPassword')">👁️</span>
+                        </div>
+                        <div class="password-strength">
+                            <div class="strength-bar">
+                                <div class="strength-fill" id="strengthFill"></div>
+                            </div>
+                            <div class="strength-text" id="strengthText">Enter a password</div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <div class="password-input">
+                            <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                            <span class="toggle-password" onclick="togglePassword('confirmPassword')">👁️</span>
+                        </div>
+                        <div class="error-message" id="confirmError">Passwords do not match</div>
+                    </div>
+                    <div class="terms">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+                    </div>
+                    <button type="submit" class="submit-btn">Create Account</button>
+                </form>
+                <div class="social-login">
+                    <p>Or sign up with</p>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon">G</a>
+                        <a href="#" class="social-icon">f</a>
+                        <a href="#" class="social-icon">in</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab Switching
+        const loginTab = document.getElementById('loginTab');
+        const signupTab = document.getElementById('signupTab');
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+
+        loginTab.addEventListener('click', () => {
+            loginTab.classList.add('active');
+            signupTab.classList.remove('active');
+            loginForm.classList.add('active');
+            signupForm.classList.remove('active');
+        });
+
+        signupTab.addEventListener('click', () => {
+            signupTab.classList.add('active');
+            loginTab.classList.remove('active');
+            signupForm.classList.add('active');
+            loginForm.classList.remove('active');
+        });
+
+        // Toggle Password Visibility
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+            input.setAttribute('type', type);
+        }
+
+        // Password Strength Meter
+        const passwordInput = document.getElementById('signupPassword');
+        const strengthFill = document.getElementById('strengthFill');
+        const strengthText = document.getElementById('strengthText');
+
+        passwordInput.addEventListener('input', function() {
+            const password = this.value;
+            let strength = 0;
+            
+            if (password.length >= 8) strength++;
+            if (password.match(/[a-z]+/)) strength++;
+            if (password.match(/[A-Z]+/)) strength++;
+            if (password.match(/[0-9]+/)) strength++;
+            if (password.match(/[$@#&!]+/)) strength++;
+
+            switch(strength) {
+                case 0:
+                    strengthFill.style.width = '0';
+                    strengthFill.style.backgroundColor = '#ddd';
+                    strengthText.textContent = 'Enter a password';
+                    break;
+                case 1:
+                    strengthFill.style.width = '20%';
+                    strengthFill.style.backgroundColor = '#ff4444';
+                    strengthText.textContent = 'Weak';
+                    break;
+                case 2:
+                    strengthFill.style.width = '40%';
+                    strengthFill.style.backgroundColor = '#ffbb33';
+                    strengthText.textContent = 'Fair';
+                    break;
+                case 3:
+                    strengthFill.style.width = '60%';
+                    strengthFill.style.backgroundColor = '#00C851';
+                    strengthText.textContent = 'Good';
+                    break;
+                case 4:
+                    strengthFill.style.width = '80%';
+                    strengthFill.style.backgroundColor = '#00C851';
+                    strengthText.textContent = 'Strong';
+                    break;
+                case 5:
+                    strengthFill.style.width = '100%';
+                    strengthFill.style.backgroundColor = '#007E33';
+                    strengthText.textContent = 'Very Strong';
+                    break;
+            }
+        });
+
+        // Form Validation
+        document.getElementById('login').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail');
+            const password = document.getElementById('loginPassword');
+            let isValid = true;
+
+            // Email validation
+            if (!email.value || !email.value.includes('@')) {
+                email.classList.add('error');
+                document.getElementById('loginEmailError').classList.add('show');
+                isValid = false;
+            } else {
+                email.classList.remove('error');
+                document.getElementById('loginEmailError').classList.remove('show');
+            }
+
+            // Password validation
+            if (!password.value) {
+                password.classList.add('error');
+                document.getElementById('loginPasswordError').classList.add('show');
+                isValid = false;
+            } else {
+                password.classList.remove('error');
+                document.getElementById('loginPasswordError').classList.remove('show');
+            }
+
+            if (isValid) {
+                alert('Login successful! Welcome back to CineBook.');
+                window.location.href = 'index.html';
+            }
+        });
+
+        document.getElementById('signup').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('signupName');
+            const email = document.getElementById('signupEmail');
+            const password = document.getElementById('signupPassword');
+            const confirm = document.getElementById('confirmPassword');
+            const terms = document.getElementById('terms');
+            let isValid = true;
+
+            // Name validation
+            if (!name.value) {
+                name.classList.add('error');
+                document.getElementById('nameError').classList.add('show');
+                isValid = false;
+            } else {
+                name.classList.remove('error');
+                document.getElementById('nameError').classList.remove('show');
+            }
+
+            // Email validation
+            if (!email.value || !email.value.includes('@')) {
+                email.classList.add('error');
+                document.getElementById('signupEmailError').classList.add('show');
+                isValid = false;
+            } else {
+                email.classList.remove('error');
+                document.getElementById('signupEmailError').classList.remove('show');
+            }
+
+            // Password match validation
+            if (password.value !== confirm.value) {
+                confirm.classList.add('error');
+                document.getElementById('confirmError').classList.add('show');
+                isValid = false;
+            } else {
+                confirm.classList.remove('error');
+                document.getElementById('confirmError').classList.remove('show');
+            }
+
+            // Terms validation
+            if (!terms.checked) {
+                alert('Please agree to the Terms of Service and Privacy Policy');
+                isValid = false;
+            }
+
+            if (isValid) {
+                alert('Account created successfully! Welcome to CineBook.');
+                window.location.href = 'index.html';
+            }
+        });
+
+        // Remove error on input
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('input', function() {
+                this.classList.remove('error');
+            });
+        });
+    </script>
+</body>
+</html>
